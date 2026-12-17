@@ -1,6 +1,314 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>採用適性テスト｜安全点検中</title><style>body{max-width:620px;padding:6vw 24px;margin:auto;font:16px/1.9 system-ui,sans-serif;color:#193f39;background:#faf9f5}h1{font-size:26px}p{background:white;padding:22px;border-top:4px solid #a84026;border-radius:6px}a{color:#065b55}</style></head>
-<body><main><b>医療ツール集　／　安全点検中</b><h1>採用適性テスト</h1><p>回答受付を停止しています。旧画面に個人情報を入力しないでください。<br>以前から開いている画面は閉じ、最新版を再読み込みしてください。</p><a href="/">医療ツール集へ</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MeIeakV0gDXb8OTPYkyklLWqO7epJryqbWjDKH8semM='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内科・訪問診療クリニック 職場での行動チェック</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-dark: #1B4F7A; --blue-mid: #2E75B6; --blue-light: #D5E8F4; --blue-pale: #EBF3FB;
+    --green: #1E5E3A; --green-light: #E8F5E9;
+    --gray: #444; --gray-light: #f5f5f5; --gray-border: #ddd; --white: #fff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08); --radius: 12px;
+  }
+  body { font-family: 'Noto Sans JP', sans-serif; background: #f0f4f8; color: var(--gray); min-height: 100vh; font-size: 15px; line-height: 1.7; }
+  .site-header { background: var(--blue-dark); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .header-inner { max-width: 860px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .header-title { color: #fff; font-size: 16px; font-weight: 700; }
+  .header-sub { color: rgba(255,255,255,0.65); font-size: 12px; margin-top: 2px; }
+  .progress-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .progress-label { color: rgba(255,255,255,0.75); font-size: 12px; }
+  .progress-bar-bg { width: 160px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; overflow: hidden; }
+  .progress-bar { height: 100%; background: #64B5F6; border-radius: 3px; transition: width 0.4s ease; }
+  .main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px 36px; margin-bottom: 24px; }
+  .start-screen { text-align: center; padding: 48px 36px; }
+  .start-icon { font-size: 48px; margin-bottom: 16px; }
+  .start-title { font-family: 'Noto Serif JP', serif; font-size: 28px; color: var(--blue-dark); margin-bottom: 8px; }
+  .start-subtitle { color: #666; font-size: 15px; margin-bottom: 32px; }
+  .start-meta { display: flex; justify-content: center; gap: 32px; margin-bottom: 32px; }
+  .meta-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .meta-icon { font-size: 22px; }
+  .meta-label { font-size: 12px; color: #888; }
+  .meta-value { font-size: 14px; font-weight: 700; color: var(--blue-dark); }
+  .info-box { background: var(--blue-pale); border-left: 4px solid var(--blue-mid); padding: 16px 20px; border-radius: 0 8px 8px 0; text-align: left; margin-bottom: 28px; font-size: 14px; color: var(--blue-dark); line-height: 1.8; }
+  .form-row { margin-bottom: 16px; text-align: left; }
+  .form-row label { display: block; font-size: 13px; font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+  .form-row input, .form-row select { width: 100%; padding: 10px 14px; border: 1.5px solid var(--gray-border); border-radius: 8px; font-family: inherit; font-size: 14px; color: var(--gray); transition: border-color 0.2s; background: var(--white); }
+  .form-row input:focus, .form-row select:focus { outline: none; border-color: var(--blue-mid); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding: 16px 20px; background: var(--blue-pale); border-radius: 10px; }
+  .section-badge { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fff; background: var(--blue-dark); }
+  .section-info { flex: 1; }
+  .section-name { font-size: 15px; font-weight: 700; color: var(--blue-dark); }
+  .section-desc { display: none; }
+  .section-progress { font-size: 12px; color: #888; margin-top: 2px; }
+  .question-block { margin-bottom: 20px; }
+  .question-num { font-size: 11px; font-weight: 700; color: #aaa; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .question-text { font-size: 15px; color: var(--gray); margin-bottom: 14px; line-height: 1.65; }
+  .scale-row { display: flex; align-items: stretch; border: 1.5px solid var(--gray-border); border-radius: 10px; overflow: hidden; }
+  .scale-option { flex: 1; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .scale-option input[type="radio"] { display: none; }
+  .scale-label { width: 100%; padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: background 0.15s; border-right: 1px solid var(--gray-border); text-align: center; }
+  .scale-option:last-child .scale-label { border-right: none; }
+  .scale-num { font-size: 18px; font-weight: 700; color: #bbb; transition: color 0.15s; }
+  .scale-text { font-size: 10px; color: #bbb; line-height: 1.3; }
+  .scale-option input:checked + .scale-label { background: var(--active-color, var(--blue-pale)); }
+  .scale-option input:checked + .scale-label .scale-num { color: var(--active-text, var(--blue-dark)); font-weight: 900; }
+  .scale-option input:checked + .scale-label .scale-text { color: var(--active-text, var(--blue-mid)); }
+  .scale-option:hover .scale-label { background: var(--gray-light); }
+  .q-divider { height: 1px; background: #f0f0f0; margin: 16px 0; }
+  .reverse-badge { display: inline-block; font-size: 11px; font-weight: 700; background: #FFF9C4; color: #795548; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+  .btn { padding: 12px 28px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; }
+  .btn-primary { background: var(--blue-dark); color: #fff; }
+  .btn-primary:hover { background: var(--blue-mid); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(27,79,122,0.3); }
+  .btn-secondary { background: var(--white); color: var(--gray); border: 1.5px solid var(--gray-border); }
+  .btn-secondary:hover { background: var(--gray-light); }
+  .btn-large { padding: 16px 48px; font-size: 16px; border-radius: 10px; }
+  .unanswered-msg { font-size: 12px; color: #e53935; font-weight: 700; }
+  .sending-overlay { position: fixed; inset: 0; background: rgba(27,79,122,0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; color: #fff; gap: 16px; }
+  .spinner { width: 52px; height: 52px; border: 4px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sending-text { font-size: 17px; font-weight: 700; }
+  .sending-sub { font-size: 13px; color: rgba(255,255,255,0.75); }
+
+  /* ── 完了画面 ── */
+  .thankyou-screen { text-align: center; padding: 56px 36px; }
+  .thankyou-icon { font-size: 72px; margin-bottom: 24px; }
+  .thankyou-title { font-family: 'Noto Serif JP', serif; font-size: 26px; color: var(--blue-dark); margin-bottom: 16px; }
+  .thankyou-msg { font-size: 15px; color: #555; line-height: 2; margin-bottom: 32px; }
+  .thankyou-box { background: var(--blue-pale); border-radius: 12px; padding: 22px 28px; margin: 0 auto 32px; max-width: 480px; text-align: left; font-size: 14px; color: var(--blue-dark); line-height: 1.9; }
+  .thankyou-box-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .thankyou-steps { list-style: none; padding: 0; }
+  .thankyou-steps li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 14px; color: #444; }
+  .step-num { flex-shrink: 0; width: 22px; height: 22px; background: var(--blue-dark); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; margin-top: 2px; }
+
+  /* ── エラー画面 ── */
+  .error-screen { text-align: center; padding: 48px 36px; }
+  .error-box { background: #FFF3E0; border: 1.5px solid #E65100; border-radius: 10px; padding: 20px 24px; margin: 0 auto 28px; max-width: 480px; font-size: 14px; color: #E65100; line-height: 1.8; }
+
+  @media (max-width: 600px) { .main { padding: 16px 14px 60px; } .card { padding: 20px 18px; } .form-grid { grid-template-columns: 1fr; } .header-inner { flex-direction: column; gap: 8px; align-items: flex-start; } .progress-bar-bg { width: 120px; } .start-meta { gap: 16px; } }
+  .hidden { display: none !important; }
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">内科・訪問診療クリニック 職場での行動チェック</div>
+      <div class="header-sub">全30問・所要時間 約15〜20分</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progress-label">0 / 30 問</div>
+      <div class="progress-bar-bg"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main"><p style="margin:0 0 14px"><a href="/">← 医療ツール集</a>　個人の振り返り用です。採用合否の判定は行いません。</p>
+
+  <!-- ── スタート画面 ── -->
+  <div id="screen-start" class="card start-screen fade-in">
+    <div class="start-icon">📋</div>
+    <div class="start-title">職場での行動チェック</div>
+    <div class="start-subtitle">内科・訪問診療クリニック</div>
+    <div class="start-meta">
+      <div class="meta-item"><div class="meta-icon">📝</div><div class="meta-label">問数</div><div class="meta-value">30問</div></div>
+      <div class="meta-item"><div class="meta-icon">⏱</div><div class="meta-label">所要時間</div><div class="meta-value">15〜20分</div></div>
+      <div class="meta-item"><div class="meta-icon">📊</div><div class="meta-label">形式</div><div class="meta-value">5段階評価</div></div>
+    </div>
+    <div class="info-box">
+      各設問をお読みいただき、ご自身の考えや行動に最も近い数字をお選びください。<br>
+      <strong>正解・不正解はありません。</strong>回答を外部に送信・保存しません。応募や選考への提出はできません。<br><br>
+      1 ＝ 全くそう思わない　／　2 ＝ あまりそう思わない　／　3 ＝ どちらでもない<br>
+      4 ＝ ややそう思う　／　5 ＝ 非常にそう思う
+    </div>
+
+<button id="begin" class="btn btn-primary btn-large">テストを開始する →</button></div>
+<div id="screen-test" class="hidden"></div>
+<div id="result" class="card hidden"></div>
+<p style="text-align:center;margin:15px 0"><button id="reset" class="btn btn-secondary hidden">回答を消去して最初に戻る</button></p>
+</main><script>
+'use strict';
+const SECTIONS = [
+  { id:'A', label:'素直さ・謙虚さ・成長意欲', color:'#2E75B6', bg:'#D5E8F4',
+    desc:'フィードバックの受け入れ方や自己成長への姿勢', max:30,
+    questions:[
+      '上司や先輩から指摘を受けたとき、素直に受け入れることができる',
+      '自分がミスをしたとき、すぐに報告・謝罪できる',
+      '「自分はまだ成長途中だ」という意識を常に持っている',
+      '知らないことがあったとき、「知らない」と正直に言える',
+      '仕事上の失敗や困難から多くのことを学んできた',
+      '自分のやり方にこだわりすぎず、柔軟に変えることができる',
+    ]},
+  { id:'B', label:'チームワーク・協調・報連相', color:'#7030A0', bg:'#EDE7F6',
+    desc:'他のスタッフや他職種との連携力・コミュニケーション姿勢', max:30,
+    questions:[
+      '自分の業務が一段落したとき、困っているスタッフを自然に手伝える',
+      '報告・連絡・相談を怠らず、こまめに行っている',
+      '他職種（医師・看護師・ケアマネ等）と対等に意見を言い合える',
+      'チームの中で意見が対立したとき、冷静に話し合いで解決できる',
+      '急に別の業務を頼まれても、快く引き受けられる',
+      '自分の仕事の範囲を超えてもチームのために動ける',
+    ]},
+  { id:'C', label:'ストレス耐性・プレッシャー対応力', color:'#E65100', bg:'#FFF3E0',
+    desc:'多忙な場面やクレーム対応など、プレッシャー下での行動傾向', max:30,
+    questions:[
+      '複数の業務が重なってもパニックにならず冷静に対処できる',
+      '忙しいとき、優先順位を考えながら仕事を進められる',
+      '患者さんや家族から強いクレームを受けても、感情的にならない',
+      '仕事上の辛い経験（患者の死など）を引きずりすぎず気持ちを切り替えられる',
+      '仕事のプレッシャーを感じても、業務の質を落とさないようにしている',
+      '自分なりのストレス発散・気持ちの切り替え方法がある',
+    ]},
+  { id:'D', label:'倫理観・誠実さ・ルール遵守', color:'#1E5E3A', bg:'#E8F5E9',
+    desc:'医療現場における誠実さや規範意識', max:30,
+    questions:[
+      '患者さんの個人情報・プライバシーを守ることを最優先にしている',
+      '業務上のルールやマニュアルは、面倒でも守ることが大切だと思う',
+      '記録や書類に関して、「ちょっとくらいいいか」という気持ちになったことはない',
+      '職場での出来事を外部の人に話すときは、十分に配慮している',
+      '不正や不適切な行為を見たとき、見て見ぬふりができない',
+      '上司からの注意・指摘を「理不尽だ」と思ったとしても、まず従うことができる',
+    ]},
+  { id:'E', label:'定着意欲・理念共鳴', color:'#B71C1C', bg:'#FFEBEE',
+    desc:'訪問診療・在宅医療への想いや長期勤務への意欲', max:20,
+    questions:[
+      'チームで連携して患者さんの生活の質を上げることに、強い意義を感じる',
+      '訪問診療・在宅医療の分野で長く働きたいという気持ちがある',
+      '高齢者・認知症・終末期の患者さんと関わる仕事にやりがいを感じる',
+      '患者さんの家族へのサポートや説明も、自分の仕事の一部だと思っている',
+    ]},
+  { id:'R', label:'自己点検', color:'#888', bg:'#f5f5f5',
+    desc:'正直にありのままお答えください。良い・悪いの判断はありません。',
+    max:null, reverse:true,
+    questions:[
+      '仕事でミスをしても、まず言い訳を考えてしまう方だ',
+      '前の職場の不満やグチを、周りに話してしまうことがある',
+    ]},
+];
+
+const SCALE_SHORT = ['全く','あまり','どちらとも','やや','非常に'];
+
+let answers={},currentSection=0;
+function startTest(){
+ document.getElementById('reset').classList.remove('hidden');
+  document.getElementById('screen-start').classList.add('hidden');
+  currentSection = 0;
+  renderSection(0);
+  document.getElementById('screen-test').classList.remove('hidden');
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function renderSection(idx) {
+  const sec = SECTIONS[idx];
+  let qNum = 0;
+  for (let i=0; i<idx; i++) qNum += SECTIONS[i].questions.length;
+  const remaining = SECTIONS.slice(idx).reduce((s,sec)=>s+sec.questions.length, 0);
+  let html = `<div class="card fade-in">
+    <div class="section-header">
+      <div class="section-badge">${idx+1}</div>
+      <div class="section-info">
+        <div class="section-name">パート ${idx+1}</div>
+        <div class="section-progress">${idx+1} / ${SECTIONS.length} セクション（残り ${remaining} 問）</div>
+      </div>
+    </div>`;
+  sec.questions.forEach((q, i) => {
+    const qId = `${sec.id}_${i}`, absNum = qNum + i + 1;
+    html += `<div class="question-block">`;
+    if (i > 0) html += `<div class="q-divider"></div>`;
+    html += `<div class="question-num">Q${absNum}</div>
+      <div class="question-text">${q}</div>
+      <div class="scale-row" style="--active-color:#EBF3FB;--active-text:#1B4F7A">`;
+    for (let v=1; v<=5; v++) {
+      const checked = answers[qId] === v ? 'checked' : '';
+      html += `<label class="scale-option">
+        <input type="radio" name="${qId}" value="${v}" ${checked} autocomplete="off">
+        <div class="scale-label">
+          <span class="scale-num">${v}</span>
+          <span class="scale-text">${SCALE_SHORT[v-1]}</span>
+        </div></label>`;
+    }
+    html += `</div></div>`;
+  });
+  const isLast = idx === SECTIONS.length - 1;
+  html += `<div class="nav-row">
+    ${idx > 0 ? `<button class="btn btn-secondary" data-section="${idx-1}">← 前へ</button>` : `<div></div>`}
+    <span class="unanswered-msg" id="unanswered-msg"></span>
+    ${isLast
+      ? `<button class="btn btn-primary" data-result>振り返る →</button>`
+      : `<button class="btn btn-primary" data-section="${idx+1}">次のセクション →</button>`
+    }
+  </div></div>`;
+  document.getElementById('screen-test').innerHTML = html;
+}
+
+function recordAnswer(qId, val) { answers[qId] = val; updateProgress(); }
+
+function goSection(idx) {
+  const sec = SECTIONS[currentSection];
+  if (idx > currentSection) {
+    const unanswered = sec.questions.filter((_,i) => answers[`${sec.id}_${i}`] == null);
+    if (unanswered.length > 0) { document.getElementById('unanswered-msg').textContent = `⚠ ${unanswered.length}問未回答があります`; return; }
+  }
+  currentSection = idx; renderSection(idx); window.scrollTo(0,0);
+}
+
+function submitTest() {
+  const allAnswered = SECTIONS.every(sec => sec.questions.every((_,i) => answers[`${sec.id}_${i}`] != null));
+  if (!allAnswered) { document.getElementById('unanswered-msg').textContent = '⚠ 未回答の設問があります'; return; }
+  showResults();
+}
+
+function updateProgress() {
+  const total = SECTIONS.reduce((s,sec)=>s+sec.questions.length, 0);
+  const answered = Object.keys(answers).length;
+  document.getElementById('progress-label').textContent = `${answered} / ${total} 問`;
+  document.getElementById('progress-bar').style.width = `${(answered/total)*100}%`;
+}
+
+function calcScores() {
+  const s = {};
+  SECTIONS.forEach(sec => { s[sec.id] = sec.questions.reduce((sum,_,i) => sum+(answers[`${sec.id}_${i}`]||0), 0); });
+  s.total = s.A + s.B + s.C + s.D + s.E;
+  return s;
+}
+
+
+const test=document.getElementById('screen-test'),result=document.getElementById('result');
+function showResults(){
+ test.classList.add('hidden');result.replaceChildren();result.classList.remove('hidden');
+ const summary=calcScores(), heading=document.createElement('h2');
+ heading.textContent='回答の振り返り';result.append(heading);
+ for(const sec of SECTIONS){
+  const p=document.createElement('p');
+  p.style.padding='14px 0';p.style.borderBottom='1px solid #ddd';
+  p.textContent=sec.label+'　'+(sec.reverse?'回答 '+sec.questions.map((q,i)=>answers[sec.id+'_'+i]).join('・'):summary[sec.id]+' / '+sec.questions.length*5+' 点');
+  result.append(p);
+ }
+ const message=document.createElement('p');message.textContent='この画面にだけ回答の集計を表示しています。データの提出はされていません。';
+ result.append(message);window.scrollTo(0,0);
+}
+function reset(){
+ answers={};currentSection=0;result.replaceChildren();test.replaceChildren();
+ for(const el of [document.getElementById('reset'),test,result])el.classList.add('hidden');
+ document.getElementById('screen-start').classList.remove('hidden');updateProgress();
+}
+test.addEventListener('change',e=>{if(e.target.type==='radio')recordAnswer(e.target.name,Number(e.target.value))});
+test.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-section'))goSection(Number(b.dataset.section));
+ if(b.hasAttribute('data-result'))submitTest();
+});
+document.getElementById('begin').addEventListener('click',startTest);
+document.getElementById('reset').addEventListener('click',()=>{reset();window.scrollTo(0,0)});
+window.addEventListener('pagehide',reset);window.addEventListener('pageshow',reset);
+reset();
+</script></body></html>
